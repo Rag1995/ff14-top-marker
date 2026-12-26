@@ -1,0 +1,43 @@
+import { fileURLToPath, URL } from 'node:url'
+
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import AutoImport from 'unplugin-auto-import/vite'
+import Components from 'unplugin-vue-components/vite'
+import { defineConfig } from 'vite'
+import VueRouter from 'vue-router/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  // 部署在 GitHub Pages 的子路徑；綁定自訂網域後改成 '/'
+  base: '/ff14-top-marker/',
+  plugins: [
+    vue(),
+    VueRouter(),
+    AutoImport({
+      dts: 'src/auto-imports.d.ts',
+      imports: [
+        'vue',
+        'vue-router',
+        '@vueuse/core',
+        'pinia',
+        {
+          from: '@vueuse/core',
+          imports: ['createFetch'],
+        },
+      ],
+    }),
+    Components({
+      directoryAsNamespace: true,
+      collapseSamePrefixes: true,
+      dts: 'src/vue-components.d.ts',
+      dirs: ['src/components'],
+    }),
+    tailwindcss(),
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+})
