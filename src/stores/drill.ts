@@ -5,7 +5,7 @@ import { deal } from '@/domain/deal'
 import { judge } from '@/domain/judge'
 import { emptyMarks, toggleMark } from '@/domain/marks'
 import { DEFAULT_ORDER, normalizeBest, normalizeOrder } from '@/domain/party'
-import type { Debuffs, Marks, MemberId, Phase } from '@/domain/types'
+import { type Debuffs, type Marks, type MemberId, type Phase, PHASES } from '@/domain/types'
 
 export const useDrillStore = defineStore('drill', () => {
   const savedOrder = useStorage<unknown>('ff14-top-marker:order', null, undefined, {
@@ -41,6 +41,12 @@ export const useDrillStore = defineStore('drill', () => {
     elapsedMs.value = 0
     startedAt.value = performance.now()
     status.value = 'running'
+  }
+
+  /** 切到前一個（-1）或下一個（1）機制，頭尾相接 */
+  const shiftPhase = (step: -1 | 1) => {
+    const from = phase.value ? PHASES.indexOf(phase.value) : step === 1 ? -1 : 0
+    start(PHASES[(from + step + PHASES.length) % PHASES.length]!)
   }
 
   const stop = () => {
@@ -96,6 +102,7 @@ export const useDrillStore = defineStore('drill', () => {
     isNewBest,
     judgement,
     start,
+    shiftPhase,
     stop,
     tick,
     pressSlot,

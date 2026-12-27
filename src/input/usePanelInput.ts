@@ -51,6 +51,7 @@ export const usePanelInput = () => {
       if (events.dir) cursor.value = moveCursor(cursor.value, events.dir)
       if (events.confirm) press(cursor.value)
       if (events.restart) restart()
+      if (events.shift) drill.shiftPhase(events.shift)
     }
   })
 

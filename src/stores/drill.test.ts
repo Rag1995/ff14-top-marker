@@ -101,3 +101,24 @@ test('存檔壞掉時還原', () => {
   expect(normalizeBest({ sigma: 1200, omega1: 'x', omega2: -5 })).toEqual({ sigma: 1200, omega1: null, omega2: null })
   expect(normalizeBest(null)).toEqual({ sigma: null, omega1: null, omega2: null })
 })
+
+test('切換機制會循環，並直接開始新的一局', () => {
+  const s = useDrillStore()
+  s.shiftPhase(1)
+  expect([s.phase, s.status]).toEqual(['sigma', 'running'])
+  s.pressSlot(1)
+  s.shiftPhase(1)
+  expect(s.phase).toBe('omega1')
+  expect(s.marks).toEqual([null, null, null, null])
+  s.shiftPhase(1)
+  s.shiftPhase(1)
+  expect(s.phase).toBe('sigma')
+  s.shiftPhase(-1)
+  expect(s.phase).toBe('omega2')
+})
+
+test('還沒選過機制時，往前切到最後一個', () => {
+  const s = useDrillStore()
+  s.shiftPhase(-1)
+  expect(s.phase).toBe('omega2')
+})

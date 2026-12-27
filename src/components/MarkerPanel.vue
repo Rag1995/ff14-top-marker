@@ -45,7 +45,7 @@ const label = (key: (typeof PANEL)[number]) =>
     </div>
     <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-dim">
       <dt class="text-ink">手把</dt>
-      <dd>十字鍵或左搖桿移動，○✕△□／ABXY 確認，OPTIONS／START 重新開始</dd>
+      <dd>十字鍵或左搖桿移動，○✕△□／ABXY 確認，OPTIONS／START 重新開始，LB／RB（L1／R1、L／R）切換機制</dd>
       <dt class="text-ink">鍵盤</dt>
       <dd>1～8 標記，0 清除全部，方向鍵移動，Enter 確認</dd>
       <dt class="text-ink">取消</dt>

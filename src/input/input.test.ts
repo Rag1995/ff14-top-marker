@@ -31,12 +31,21 @@ test('十字鍵與左搖桿', () => {
 
 test('長按只觸發一次，放開再按才會再觸發', () => {
   const held = readPad(pad([0, 15]))
-  expect(padEvents(NEUTRAL, held)).toEqual({ confirm: true, dir: 'right', restart: false })
-  expect(padEvents(held, held)).toEqual({ confirm: false, dir: null, restart: false })
+  expect(padEvents(NEUTRAL, held)).toEqual({ confirm: true, dir: 'right', restart: false, shift: 0 })
+  expect(padEvents(held, held)).toEqual({ confirm: false, dir: null, restart: false, shift: 0 })
   expect(padEvents(NEUTRAL, readPad(pad([9]))).restart).toBe(true)
 })
 
 test('前一顆還沒放開就按下一顆，也算新的確認', () => {
   expect(padEvents(readPad(pad([0])), readPad(pad([0, 1]))).confirm).toBe(true)
   expect(padEvents(readPad(pad([0, 1])), readPad(pad([1]))).confirm).toBe(false)
+})
+
+test('LB／L1 往前、RB／R1 往後切換，長按只切一次', () => {
+  const left = readPad(pad([4]))
+  const right = readPad(pad([5]))
+  expect(padEvents(NEUTRAL, left).shift).toBe(-1)
+  expect(padEvents(NEUTRAL, right).shift).toBe(1)
+  expect(padEvents(right, right).shift).toBe(0)
+  expect(padEvents(NEUTRAL, readPad(pad([4, 5]))).shift).toBe(0)
 })

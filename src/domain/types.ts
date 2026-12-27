@@ -1,4 +1,6 @@
-export type Phase = 'sigma' | 'omega1' | 'omega2'
+export const PHASES = ['sigma', 'omega1', 'omega2'] as const
+
+export type Phase = (typeof PHASES)[number]
 
 export type MemberId = string
 
